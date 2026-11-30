@@ -839,6 +839,70 @@
   justify-content: center;
 }
 
+/*─────────── Truth table ───────────*/
+
+.truth-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 0.5rem 0;
+  font-size: 0.9rem;
+}
+
+.truth-table th,
+.truth-table td {
+  border: 1px solid #e2e8f0;
+  padding: 0.5rem 0.75rem;
+  text-align: center;
+}
+
+.truth-table th {
+  background: #f1f5f9;
+  color: #475569;
+  font-weight: 700;
+}
+
+.truth-table td.true {
+  color: #15803d;
+  font-weight: 700;
+}
+
+.truth-table td.false {
+  color: #dc2626;
+}
+
+.table-caption {
+  font-size: 0.8rem;
+  color: #64748b;
+  margin-top: 0.5rem;
+}
+
+/*─────────── Segmented control ───────────*/
+
+.segmented {
+  display: flex;
+  gap: 0.25rem;
+  padding: 0.25rem;
+  background: #f1f5f9;
+  border-radius: 8px;
+  border: 1px solid #e2e8f0;
+}
+
+.segmented button {
+  flex: 1;
+  padding: 0.5rem 0.75rem;
+  border: none;
+  border-radius: 6px;
+  background: transparent;
+  color: #475569;
+  font-size: 0.8rem;
+  cursor: pointer;
+}
+
+.segmented button.selected {
+  background: #10b981;
+  color: #ffffff;
+}
+
 /*─────────── Regex input ───────────*/
 
 .regex-input-wrap {
