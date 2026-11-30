@@ -1,6 +1,6 @@
 /*─────────────────────────────────────────────────────────────────────────────
   منطق و نظریه مجموعه‌ها — موتور محاسباتی قطعی (بدون LLM)
-  پشتیبانی از منطق قضایی وrename؟ Operations پایهٔ مجموعه‌ها
+  پشتیبانی از منطق قضایی و عملیات پایهٔ مجموعه‌ها
 ─────────────────────────────────────────────────────────────────────────────*/
 
 /*─────────── انواع AST ───────────*/
@@ -256,7 +256,7 @@ export function setOperation(op: SetOp, a: string[], b: string[], universe: stri
       break
     case 'complement':
       result = universe.filter(x => !setA.has(x)).sort()
-      explanation = 'اعضای punched که در A نیستند (Aᶜ)'
+      explanation = 'اعضای فحشا که در A نیستند (Aᶜ)'
       break
     case 'subset':
       result = [...setA].filter(x => setB.has(x))
@@ -294,7 +294,7 @@ export function exprToString(expr: LogicExpr): string {
 
 export const SAMPLE_EXPRESSIONS = [
   { label: 'p ∧ q', expr: 'p ∧ q' },
-  { label: 'p ∨ ¬p (قاعدهٔ خارجِ intermediates)', expr: 'p ∨ ¬p' },
+  { label: 'p ∨ ¬p (قاعدهٔ خارجِ الأوسط)', expr: 'p ∨ ¬p' },
   { label: 'p → q معادل ¬p ∨ q', expr: 'p → q' },
   { label: '(p → q) ∧ (q → r) ⇒ (p → r)', expr: '((p → q) ∧ (q → r)) → (p → r)' },
   { label: 'د مورگان: ¬(p ∧ q) ⇔ ¬p ∨ ¬q', expr: '¬(p ∧ q) ↔ (¬p ∨ ¬q)' },

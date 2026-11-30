@@ -78,11 +78,11 @@ export default function LogicLab({ onBack }: { onBack: () => void }) {
   }
 
   const opLabels: Record<SetOp, string> = {
-    union: ' unión (A ∪ B)',
-    intersect: 'Communication (A ∩ B)',
-    difference: 'تفاضل (A \\ B)',
+    union: 'جمع (A ∪ B)',
+    intersect: 'مشترک (A ∩ B)',
+    difference: 'تفاضل (A ∖ B)',
     complement: 'مکمل (Aᶜ)',
-    subset: 'ب ه subset (A ⊆ B)',
+    subset: 'زیرمجموعه (A ⊆ B)',
     element: 'عضویت (x ∈ B)',
   }
 
@@ -98,7 +98,7 @@ export default function LogicLab({ onBack }: { onBack: () => void }) {
           <button className={`nav-item ${view === 'expression' ? 'active' : ''}`} onClick={() => setView('expression')}>
             <Code size={17} /><span>عبارت منطقی</span>
           </button>
-          <button className={`nav-item ${view === 'truth-table' ? 'active' : ''}`} onClick={() => setView('truth-table')}>
+          <button className={`nav-item ${view === 'truth-table' ? 'active' : ''}`} onClick={() => { if (expr1.trim()) parseAndAnalyze(); setView('truth-table') }}>
             <Table size={17} /><span>جدول صدق</span>
           </button>
           <button className={`nav-item ${view === 'equivalence' ? 'active' : ''}`} onClick={() => setView('equivalence')}>
@@ -187,7 +187,7 @@ export default function LogicLab({ onBack }: { onBack: () => void }) {
                   ) : (
                     <>
                       <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#64748b" strokeWidth="2"><circle cx="12" cy="12" r="10" /><line x1="12" y1="8" x2="12" y2="16" /><line x1="8" y1="12" x2="16" y2="12" /></svg>
-                      <strong>منتظری (combe conditions)</strong>
+                      <strong>منتظری (در برخی موارد درست، در برخی غلط)</strong>
                     </>
                   )}
                 </div>
@@ -248,13 +248,13 @@ export default function LogicLab({ onBack }: { onBack: () => void }) {
                       <>
                         <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#15803d" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round"><polyline points="20 6 9 17 4 12" /></svg>
                         <strong>معادل هستند ✓</strong>
-                        <p>هر دو عبارت در همهِّ Researchersهای valuations یک مقدار صدق دارند.</p>
+                        <p>هر دو عبارت در همهٔ ارزیابی‌ها یک مقدار صدق دارند.</p>
                       </>
                     ) : (
                       <>
                         <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#dc2626" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round"><line x1="18" y1="6" x2="6" y2="18" /><line x1="6" y1="6" x2="18" y2="18" /></svg>
                         <strong>معادل نیستند ✗</strong>
-                        <p>مinder از یک Researchers valuation با نتایج متفاوت وجود دارد.</p>
+                        <p>حداقل یک ارزیابی با نتایج متفاوت وجود دارد.</p>
                       </>
                     )}
                   </div>
