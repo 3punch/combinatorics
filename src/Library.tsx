@@ -2,7 +2,7 @@ import { useMemo, useState } from 'react'
 import {
   ArrowLeft, Atom, BookMarked, BookOpen, CheckCircle2, ChevronLeft,
   ChevronRight, Download, ExternalLink, FileText, FlaskConical, GitBranch, GraduationCap,
-  Grid3X3, Layers3, Network, Search, Sigma, Sparkles, X,
+  Grid3X3, Layers3, Network, Scale, Search, Sigma, Sparkles, X,
 } from 'lucide-react'
 import type { LucideIcon } from 'lucide-react'
 import Lesson from './Lesson'
@@ -51,6 +51,15 @@ const chapters: Chapter[] = [
   { id: 9, title: 'زبان‌های مستقل از متن', start: 95, end: 154, icon: FlaskConical, description: 'دستورهای مستقل از متن، اتوماتای پشته‌ای و لم پمپاژ.', tags: ['CFG', 'PDA', 'لم پمپاژ'], sections: Object.values(automataLessons).filter(l => l.chapterId === 2).map((l, i) => ({ title: l.title, page: l.startPage, digitalOnly: true, key: `at.2.${i + 1}` })) },
   { id: 10, title: 'ماشین تورینگ و تصمیم‌پذیری', start: 155, end: 249, icon: FlaskConical, description: 'ماشین تورینگ، مسألة توقف، قضیهٔ رایس و تصمیم‌پذیری.', tags: ['تورینگ', 'تصمیم‌پذیری', 'رایس'], sections: Object.values(automataLessons).filter(l => l.chapterId >= 3 && l.chapterId <= 5).map((l, i) => ({ title: l.title, page: l.startPage, digitalOnly: true, key: `at.${l.chapterId}.${i + 1}` })) },
   { id: 11, title: 'پیچیدگی (P و NP)', start: 250, end: 280, icon: Atom, description: 'کلاس‌های P و NP، کاهش چندجمله‌ای و مسائل NP-کامل.', tags: ['پیچیدگی', 'P', 'NP'], sections: Object.values(automataLessons).filter(l => l.chapterId === 7).map((l, i) => ({ title: l.title, page: l.startPage, digitalOnly: true, key: `at.7.${i + 1}` })) },
+  { id: 12, title: 'منطق قضایی', start: 1, end: 40, icon: Scale, description: 'عبارت‌های منطقی، جدول صدق، معادلگی، توتال‌وجی و متضاد.', tags: ['منطق', 'جدول صدق', 'معادلگی'], sections: [
+    { title: 'عبارت منطقی', page: 1, digitalOnly: true, key: 'logic.expr' },
+    { title: 'جدول صدق', page: 10, digitalOnly: true, key: 'logic.tt' },
+    { title: 'معادلگی منطقی', page: 22, digitalOnly: true, key: 'logic.eq' },
+  ] },
+  { id: 13, title: 'نظریه مجموعه‌ها', start: 41, end: 80, icon: Layers3, description: 'عملیات مجموعه، مکمل، زیرمجموعه و عضویت.', tags: ['مجموعه', 'جمع', 'مشترک', 'تفاضل'], sections: [
+    { title: 'عملیات مجموعه', page: 41, digitalOnly: true, key: 'logic.sets' },
+  ] },
+
 ]
 
 function Library({ onExperiment }: { onExperiment: () => void }) {
@@ -112,6 +121,11 @@ function Library({ onExperiment }: { onExperiment: () => void }) {
       <img src="/notes/cover.png" alt="جلد کتاب مبانی ترکیبیات" />
       <div className="source-info"><span className="source-label"><BookMarked size={14} /> منبع اصلی کتابخانه</span><h2>مبانی ترکیبیات</h2><p>دکتر امیر مافی · دانشیار گروه ریاضی دانشگاه کردستان</p><div className="source-meta"><span><FileText size={14} /> {fa(246)} صفحه</span><span><Layers3 size={14} /> {fa(7)} فصل</span><span><BookOpen size={14} /> {fa(sectionCount)} بخش آموزشی</span></div></div>
       <div className="source-actions"><button className="light-btn" onClick={() => openSection('اصول اساسی شمارش', 1)}><Sparkles size={16} /> درس‌نامهٔ وب</button><button className="pdf-source-btn" onClick={() => openSection('آغاز کتاب', 1)}><BookOpen size={16} /> مطالعهٔ PDF</button><a href={PDF} download="مبانی-ترکیبیات.pdf"><Download size={16} /> دانلود PDF</a></div>
+    </section>
+
+    <section className="source-card">
+      <div className="source-info"><span className="source-label"><BookMarked size={14} /> منبع کتابخانه</span><h2>مبانی منطق و نظریه مجموعه‌ها</h2><p>آزمایشگاه محاسباتی قطعی — بدون LLM</p><div className="source-meta"><span><Layers3 size={14} /> ۴ بخش</span><span><FlaskConical size={14} /> parsed・جدول صدق・معادلگی・مجموعه‌ها</span></div></div>
+      <div className="source-actions"><button className="light-btn" onClick={onExperiment}><Sparkles size={16} /> بازکردن آزمایشگاه منطق</button></div>
     </section>
     <div className="reading-progress"><div><GraduationCap size={18} /><span>پیشرفت مطالعهٔ شما</span><strong>{fa(completed.length)} بخش از {fa(sectionCount)}</strong></div><div className="reading-track"><i style={{ width: `${Math.min(100, completed.length / sectionCount * 100)}%` }} /></div><span>{fa(Math.round(completed.length / sectionCount * 100))}٪</span></div>
     <div className="library-layout">
